@@ -46,7 +46,8 @@ async function createShortUrl(req, res) {
       [shortId, url, expiresAt, hashedPassword, clickLimit || null, oneTime || false, req.user.id]
     );
 
-    const shortUrl = `http://localhost:3000/${shortId}`;
+  
+    const shortUrl = `${process.env.BASE_URL}/${shortId}`;
     const qrCode = await QRCode.toDataURL(shortUrl);
 
     if (!hashedPassword) await cacheUrl(shortId, url, ttlSeconds);
@@ -161,7 +162,7 @@ async function previewUrl(req, res) {
 
     res.json({
       shortId,
-      shortUrl: `http://localhost:3000/${shortId}`,
+      shortUrl: `${process.env.BASE_URL}/${shortId}`,
       originalUrl: original_url,
       createdAt: created_at,
       expiresAt: expires_at,
@@ -244,7 +245,7 @@ async function editUrl(req, res) {
     res.json({
       message: 'Link updated successfully',
       shortId: finalShortId,
-      shortUrl: `http://localhost:3000/${finalShortId}`,
+      shortUrl: `${process.env.BASE_URL}/${finalShortId}`,
       updatedFields: fields.map(f => f.split(' ')[0])
     });
 
@@ -325,7 +326,7 @@ async function bulkCreate(req, res) {
         [shortId, url, expiresAt, hashedPassword, clickLimit || null, oneTime || false, req.user.id]
       );
 
-      const shortUrl = `http://localhost:3000/${shortId}`;
+      const shortUrl = `${process.env.BASE_URL}/${shortId}`;
       const qrCode = await QRCode.toDataURL(shortUrl);
 
       if (!hashedPassword) await cacheUrl(shortId, url, ttlSeconds);
@@ -367,7 +368,7 @@ async function getUserLinks(req, res) {
 
         return {
           shortId: row.short_id,
-          shortUrl: `http://localhost:3000/${row.short_id}`,
+          shortUrl: `${process.env.BASE_URL}/${row.short_id}`,
           originalUrl: row.original_url,
           createdAt: row.created_at,
           expiresAt: row.expires_at,
